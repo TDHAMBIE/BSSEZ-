@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tafie D BSSEZ Programme Dashboard</title>
+<meta name="claude:search" content="A progress dashboard for a BSc Software Engineering Honours programme in four Parts. The Overview shows programme completion, certification cost by level, progress by Part, study and AI/ML progress, and final results; click any card, slice or bar to open the list. Other tabs let you mark courses as not started, in progress or completed, tick off study topics, follow an AI and machine learning self-study plan, log assignments, tests and exams with dates and marks, record final result symbols, and plan certifications and free courses from Cisco, NETGEAR, Lightware and Anthropic.">
+<meta name="color-scheme" content="light dark">
+<script>(function () { try { var t = localStorage.getItem("bssez.theme"); if (t === "light" || t === "dark") { document.documentElement.setAttribute("data-theme", t); } } catch (e) { /* storage can be blocked */ } })();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<claude-header></claude-header>
+
+<div class="shell" id="shell" data-nav="open">
+<script>(function () { try { if (localStorage.getItem("bssez.nav") === "rail") { document.getElementById("shell").setAttribute("data-nav", "rail"); } } catch (e) { /* storage can be blocked */ } })();</script>
+  <header class="topbar">
+    <button type="button" class="iconbtn" id="menuBtn" data-act="menu-open" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <p class="top-brand"><span class="logo" aria-hidden="true">B</span><span class="brand-name">BSSEZ Dashboard</span></p>
+    <button type="button" class="iconbtn" id="themeFlip" data-act="theme-flip" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
+  </header>
+  <div class="scrim" id="scrim" data-act="menu-close" aria-hidden="true"></div>
+
+  <aside class="side" id="side" aria-label="Menu">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">B</span>
+      <div class="brand-text"><p class="brand-name">BSSEZ</p><p class="brand-sub">Programme Dashboard</p></div>
+      <button type="button" class="side-collapse" id="navCollapse" data-act="nav-collapse" aria-label="Collapse menu" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg></button>
+      <button type="button" class="iconbtn side-close" data-act="menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="nav" aria-label="Dashboard sections">
+      <div class="tabs" id="tablist" role="tablist" aria-orientation="vertical" aria-label="Sections">
+      <div class="grp" role="presentation">
+        <p class="grp-label" aria-hidden="true">Main</p>
+        <button type="button" class="tab" id="tab-overview" role="tab" aria-controls="view-overview" aria-selected="true" data-act="tab" data-tab="overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.7"/></svg><span class="lbl">Overview</span></button>
+      </div>
+      <div class="grp" role="presentation">
+        <p class="grp-label" aria-hidden="true">Learning</p>
+        <button type="button" class="tab" id="tab-courses" role="tab" aria-controls="view-courses" aria-selected="false" tabindex="-1" data-act="tab" data-tab="courses"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.6c2.8-.9 5.6-.7 8.5 1v13c-2.9-1.7-5.7-1.9-8.5-1z"/><path d="M20.5 5.6c-2.8-.9-5.6-.7-8.5 1v13c2.9-1.7 5.7-1.9 8.5-1z"/></svg><span class="lbl">Courses</span></button>
+        <button type="button" class="tab" id="tab-study" role="tab" aria-controls="view-study" aria-selected="false" tabindex="-1" data-act="tab" data-tab="study"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 19.5l.9-3.9L16.6 4.4a1.9 1.9 0 0 1 2.7 0l.3.3a1.9 1.9 0 0 1 0 2.7L8.4 18.6z"/><path d="M14.6 6.4l3 3"/></svg><span class="lbl">Study</span></button>
+        <button type="button" class="tab" id="tab-aiml" role="tab" aria-controls="view-aiml" aria-selected="false" tabindex="-1" data-act="tab" data-tab="aiml"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/><rect x="9.8" y="9.8" width="4.4" height="4.4" rx=".9"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg><span class="lbl">AI/ML</span></button>
+      </div>
+      <div class="grp" role="presentation">
+        <p class="grp-label" aria-hidden="true">Tracking</p>
+        <button type="button" class="tab" id="tab-assessments" role="tab" aria-controls="view-assessments" aria-selected="false" tabindex="-1" data-act="tab" data-tab="assessments"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="4.8" width="14" height="16.2" rx="2.3"/><rect x="8.6" y="2.9" width="6.8" height="3.6" rx="1.3"/><path d="M8.9 13.4l2.2 2.2 4.1-4.4"/></svg><span class="lbl">Assessments</span><span class="badge" id="badge-assessments" hidden></span></button>
+        <button type="button" class="tab" id="tab-results" role="tab" aria-controls="view-results" aria-selected="false" tabindex="-1" data-act="tab" data-tab="results"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20.5h16"/><rect x="5.5" y="11" width="3.4" height="7.5" rx=".9"/><rect x="10.3" y="5" width="3.4" height="13.5" rx=".9"/><rect x="15.1" y="8.5" width="3.4" height="10" rx=".9"/></svg><span class="lbl">Results</span></button>
+        <button type="button" class="tab" id="tab-certifications" role="tab" aria-controls="view-certifications" aria-selected="false" tabindex="-1" data-act="tab" data-tab="certifications"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="M8.7 13.6L7.5 21l4.5-2.4 4.5 2.4-1.2-7.4"/></svg><span class="lbl">Certifications</span></button>
+      </div>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <div class="themesw" role="group" aria-label="Colour theme">
+        <button type="button" data-act="theme" data-v="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Light</span></button>
+        <button type="button" data-act="theme" data-v="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span>Dark</span></button>
+      </div>
+      <p class="org"><b>Zimbabwe Open University</b><span>Faculty of Technology</span></p>
+    </div>
+  </aside>
+
+  <div class="content" id="content">
+    <div class="pagehead">
+      <div class="wrap">
+        <div>
+          <h1 id="pageTitle" tabindex="-1">Overview</h1>
+          <p class="pagesub" id="pageSub">BSc Software Engineering Honours. Track your courses across four Parts and plan certifications alongside.</p>
+        </div>
+        <span id="sync" class="sync" role="status" aria-live="polite">Connecting…</span>
+      </div>
+    </div>
+
+<main class="wrap" id="main">
+  <p id="note" class="banner" role="status" hidden></p>
+  <section id="reminders" class="remind" aria-label="Submission reminders" hidden></section>
+  <noscript><p class="banner">This dashboard needs JavaScript to run.</p></noscript>
+
+  <section id="view-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview"></section>
+
+  <section id="view-courses" class="panel" role="tabpanel" aria-labelledby="tab-courses" hidden>
+    <div class="card toolbar" id="courseTools">
+      <div class="tgroup">
+        <span class="tlabel">Part</span>
+        <div class="seg" role="group" aria-label="Filter by Part">
+          <button type="button" data-act="fpart" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-act="fpart" data-v="1" aria-pressed="false">1</button>
+          <button type="button" data-act="fpart" data-v="2" aria-pressed="false">2</button>
+          <button type="button" data-act="fpart" data-v="3" aria-pressed="false">3</button>
+          <button type="button" data-act="fpart" data-v="4" aria-pressed="false">4</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">Status</span>
+        <div class="seg" role="group" aria-label="Filter by status">
+          <button type="button" data-act="fstatus" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-act="fstatus" data-v="todo" aria-pressed="false">Not started</button>
+          <button type="button" data-act="fstatus" data-v="doing" aria-pressed="false">In progress</button>
+          <button type="button" data-act="fstatus" data-v="done" aria-pressed="false">Completed</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">Category</span>
+        <div class="seg" role="group" aria-label="Filter by category" id="catSeg"></div>
+      </div>
+      <label class="search"><span class="sr">Search courses</span><input id="q" type="search" data-bind="q" placeholder="Search by code or name" autocomplete="off"></label>
+    </div>
+    <div id="courseList"></div>
+  </section>
+
+  <section id="view-study" class="panel" role="tabpanel" aria-labelledby="tab-study" hidden>
+    <div id="studySummary"></div>
+    <div class="card toolbar" id="studyTools">
+      <div class="tgroup">
+        <span class="tlabel">Part</span>
+        <div class="seg" role="group" aria-label="Filter by Part">
+          <button type="button" data-act="sfpart" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-act="sfpart" data-v="1" aria-pressed="false">1</button>
+          <button type="button" data-act="sfpart" data-v="2" aria-pressed="false">2</button>
+          <button type="button" data-act="sfpart" data-v="3" aria-pressed="false">3</button>
+          <button type="button" data-act="sfpart" data-v="4" aria-pressed="false">4</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">Status</span>
+        <div class="seg" role="group" aria-label="Filter by study status">
+          <button type="button" data-act="sfstatus" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-act="sfstatus" data-v="todo" aria-pressed="false">Not started</button>
+          <button type="button" data-act="sfstatus" data-v="doing" aria-pressed="false">In progress</button>
+          <button type="button" data-act="sfstatus" data-v="done" aria-pressed="false">Completed</button>
+        </div>
+      </div>
+      <label class="search"><span class="sr">Search modules and topics</span><input id="sq" type="search" data-bind="sq" placeholder="Search module or topic" autocomplete="off"></label>
+    </div>
+    <p class="muted snote">Each module has a suggested outline of topics to study and tasks to practise. It is a guide, not ZOU's official module outline, unless the module's outline says it comes from ZOU. Remove what you do not need and add your own.</p>
+    <div id="studyList"></div>
+  </section>
+
+  <section id="view-aiml" class="panel" role="tabpanel" aria-labelledby="tab-aiml" hidden>
+    <div id="mlSummary"></div>
+    <div class="card toolbar" id="mlTools">
+      <div class="tgroup">
+        <span class="tlabel">Status</span>
+        <div class="seg" role="group" aria-label="Filter by AI/ML status">
+          <button type="button" data-act="mlfstatus" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-act="mlfstatus" data-v="todo" aria-pressed="false">Not started</button>
+          <button type="button" data-act="mlfstatus" data-v="doing" aria-pressed="false">In progress</button>
+          <button type="button" data-act="mlfstatus" data-v="done" aria-pressed="false">Completed</button>
+        </div>
+      </div>
+      <label class="search"><span class="sr">Search AI/ML steps and items</span><input id="mlq" type="search" data-bind="mlq" placeholder="Search month or topic" autocomplete="off"></label>
+    </div>
+    <p class="muted snote" id="mlNote"></p>
+    <div class="part" id="mlWeek" hidden></div>
+    <div id="mlList"></div>
+  </section>
+
+  <section id="view-assessments" class="panel" role="tabpanel" aria-labelledby="tab-assessments" hidden>
+    <div id="aSummary"></div>
+    <form id="aform" class="card form" autocomplete="off">
+      <h2 class="fhead"><button type="button" id="aform-toggle" class="disc" data-act="ftoggle" data-f="a" aria-expanded="false" aria-controls="aform-body"><span id="aform-title">Add an assessment</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <p id="f-note" class="fnote muted" role="status"></p>
+      <div id="aform-body" class="fbody" hidden>
+        <div class="fields">
+          <label class="field">Course<select id="f-course" data-bind="f-course"></select></label>
+          <label class="field">Type<select id="f-type" data-bind="f-type"></select></label>
+          <label class="field">Title<input id="f-title" data-bind="f-title" type="text" maxlength="80" placeholder="Assignment 1"></label>
+          <label class="field">Opened date (optional)<input id="f-open" data-bind="f-open" type="date"></label>
+          <label class="field">Due date<input id="f-due" data-bind="f-due" type="date"></label>
+          <label class="field">Weight (% of course mark)<input id="f-weight" data-bind="f-weight" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Optional"></label>
+          <label class="field wide">Details / coverage (optional)<textarea id="f-det" data-bind="f-det" rows="3" maxlength="1000" placeholder="What does it cover?"></textarea></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="f-submit" class="btn">Add assessment</button>
+          <button type="button" id="f-cancel" class="btn ghost" data-act="acancel" hidden>Cancel</button>
+          <span id="f-msg" class="muted" role="status"></span>
+        </div>
+      </div>
+    </form>
+    <div id="assessList"></div>
+  </section>
+
+  <section id="view-results" class="panel" role="tabpanel" aria-labelledby="tab-results" hidden>
+    <div id="rSummary"></div>
+    <div id="resultList"></div>
+    <form id="rform" class="card form" autocomplete="off">
+      <h2 class="fhead"><button type="button" id="rform-toggle" class="disc" data-act="ftoggle" data-f="r" aria-expanded="false" aria-controls="rform-body"><span id="rform-title">Add a result</span><span class="chev" aria-hidden="true"></span></button></h2>
+      <p id="r-note" class="fnote muted" role="status"></p>
+      <div id="rform-body" class="fbody" hidden>
+        <p class="muted rnote">Enter the symbol and remark the way your ZOU results page shows them.</p>
+        <div class="fields r3">
+          <label class="field">Course<select id="r-course" data-bind="r-course"></select></label>
+          <label class="field">Symbol<select id="r-sym" data-bind="r-sym"></select></label>
+          <label class="field">Remark (optional)<input id="r-rem" data-bind="r-rem" type="text" maxlength="40" placeholder="As shown on the portal"></label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="r-submit" class="btn">Add result</button>
+          <button type="button" id="r-cancel" class="btn ghost" data-act="rcancel" hidden>Cancel</button>
+          <span id="r-msg" class="muted" role="status"></span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-certifications" class="panel" role="tabpanel" aria-labelledby="tab-certifications" hidden>
+    <div id="certSummary"></div>
+    <div class="card toolbar" id="certTools">
+      <div class="tgroup">
+        <span class="tlabel">When</span>
+        <div class="seg" role="group" aria-label="Filter by timing">
+          <button type="button" data-act="cfstart" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-act="cfstart" data-v="Yes" aria-pressed="false">Start now</button>
+          <button type="button" data-act="cfstart" data-v="later" aria-pressed="false">Later</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">Status</span>
+        <div class="seg" role="group" aria-label="Filter by status">
+          <button type="button" data-act="cfstatus" data-v="all" aria-pressed="true">All</button>
+          <button type="button" data-act="cfstatus" data-v="todo" aria-pressed="false">Not started</button>
+          <button type="button" data-act="cfstatus" data-v="study" aria-pressed="false">Studying</button>
+          <button type="button" data-act="cfstatus" data-v="booked" aria-pressed="false">Exam booked</button>
+          <button type="button" data-act="cfstatus" data-v="earned" aria-pressed="false">Earned or completed</button>
+        </div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">Provider</span>
+        <div class="seg" id="grpSeg" role="group" aria-label="Filter by provider"></div>
+      </div>
+      <div class="tgroup">
+        <span class="tlabel">Level</span>
+        <div class="seg" id="levelSeg" role="group" aria-label="Filter by level"></div>
+      </div>
+    </div>
+    <div id="certList"></div>
+  </section>
+</main>
+  </div>
+</div>
+
+<div id="tip" class="tip" role="presentation" aria-hidden="true" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
