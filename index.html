@@ -56,7 +56,6 @@
         <button type="button" data-act="theme" data-v="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Light</span></button>
         <button type="button" data-act="theme" data-v="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8 8 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg><span>Dark</span></button>
       </div>
-      <p class="org"><b>Zimbabwe Open University</b><span>Faculty of Technology</span></p>
     </div>
   </aside>
 
@@ -65,7 +64,7 @@
       <div class="wrap">
         <div>
           <h1 id="pageTitle" tabindex="-1">Overview</h1>
-          <p class="pagesub" id="pageSub">BSc Software Engineering Honours. Track your courses across four Parts and plan certifications alongside.</p>
+          <p class="pagesub" id="pageSub" hidden></p>
         </div>
         <span id="sync" class="sync" role="status" aria-live="polite">Connecting…</span>
       </div>
@@ -132,7 +131,6 @@
       </div>
       <label class="search"><span class="sr">Search modules and topics</span><input id="sq" type="search" data-bind="sq" placeholder="Search module or topic" autocomplete="off"></label>
     </div>
-    <p class="muted snote">Each module has a suggested outline of topics to study and tasks to practise. It is a guide, not ZOU's official module outline, unless the module's outline says it comes from ZOU. Remove what you do not need and add your own.</p>
     <div id="studyList"></div>
   </section>
 
@@ -150,7 +148,6 @@
       </div>
       <label class="search"><span class="sr">Search AI/ML steps and items</span><input id="mlq" type="search" data-bind="mlq" placeholder="Search month or topic" autocomplete="off"></label>
     </div>
-    <p class="muted snote" id="mlNote"></p>
     <div class="part" id="mlWeek" hidden></div>
     <div id="mlList"></div>
   </section>

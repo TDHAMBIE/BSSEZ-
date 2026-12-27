@@ -4246,7 +4246,6 @@ window.BSSEZ = {
    "year": 200,
    "month": 20
   },
-  "note": "A self-study track for moving into AI, machine learning and data work alongside the degree, paced at about 5 hours a week (roughly 200 hours across 2027). June and November are assumed to be exam months, with light review only. It is not part of the ZOU programme: remove what you do not need and add your own.",
   "mods": [
    {
     "code": "BSTD102",
@@ -4266,7 +4265,6 @@ window.BSSEZ = {
    }
   ],
   "week": {
-   "tz": "All times are Doha time (UTC+3).",
    "slots": [
     {
      "day": "Thursday",
@@ -4289,8 +4287,7 @@ window.BSSEZ = {
      "what": "Build project",
      "start": "10 January 2027"
     }
-   ],
-   "note": "These 5 hours are for this plan only; ZOU modules need their own time. In a heavy assignment week, use the Sunday block for ZOU work and keep the two 1-hour sessions."
+   ]
   },
   "parts": [
    {
@@ -4340,7 +4337,7 @@ window.BSSEZ = {
     "id": "y27",
     "kicker": "2027",
     "title": "Foundations",
-    "blurb": "Python, SQL and Git, with a school results project taken from scripts to a real database. If the plan slips, move FastAPI to 2028 and do not drop SQL.",
+    "blurb": "",
     "cards": [
      {
       "title": "January to June",
@@ -4687,7 +4684,7 @@ window.BSSEZ = {
     "id": "later",
     "kicker": "2028 onwards",
     "title": "The longer road",
-    "blurb": "After 2027 the plan moves from foundations to machine learning, deployment and specialising. These stages are broad, so tick them off as each one becomes real.",
+    "blurb": "",
     "cards": [
      {
       "title": "Later stages",

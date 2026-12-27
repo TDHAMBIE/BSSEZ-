@@ -44,14 +44,14 @@
   CERTS.forEach(function (c) { if (c.course) { (CERTS_FOR[c.course] = CERTS_FOR[c.course] || []).push(c); } });
 
   var TABS = ['overview', 'courses', 'study', 'aiml', 'assessments', 'results', 'certifications'];
-  var TAB_META = {   // [title, one line under it] shown at the top of each section
-    overview: ['Overview', 'BSc Software Engineering Honours. Track your courses across four Parts and plan certifications alongside.'],
+  var TAB_META = {   // [title, optional line under it] shown at the top of each section
+    overview: ['Overview', ''],
     courses: ['Courses', 'Every course by Part and semester. Mark each one as not started, in progress or completed.'],
-    study: ['Study', 'Topics to study and practise for each module. Tick them off as you go.'],
-    aiml: ['AI/ML', 'A self-study plan toward AI and machine learning, at five hours a week.'],
-    assessments: ['Assessments', 'Assignments, tests and exams with opened and due dates, and a reminder a week before.'],
+    study: ['Study', ''],
+    aiml: ['AI/ML', ''],
+    assessments: ['Assessments', ''],
     results: ['Results', 'Your final result symbol for each course, and how they add up.'],
-    certifications: ['Certifications', 'Courses and exams from Cisco, NETGEAR, Lightware and Anthropic that fit this degree.']
+    certifications: ['Certifications', '']
   };
   var CS = [['todo', 'Not started'], ['doing', 'In progress'], ['done', 'Completed']];
   var KS = [['todo', 'Not started'], ['study', 'Studying'], ['booked', 'Exam booked'], ['earned', 'Earned']];
@@ -990,8 +990,7 @@
   }
   function renderAiml() {
     var ae = document.activeElement, fk = ae && ae.getAttribute ? ae.getAttribute('data-fk') : null;
-    var t = mTotals(), pace = AIML.pace || { week: 5, year: 200 }, nn = $('#mlNote');
-    if (nn && nn.textContent !== AIML.note) { nn.textContent = AIML.note || ''; }
+    var t = mTotals(), pace = AIML.pace || { week: 5, year: 200 };
     $('#mlSummary').innerHTML = '<div class="stats">' + statCard(t.d + '<small>of ' + t.t + '</small>', 'items completed') +
       statCard(t.g, plural(t.g, 'item', 'items') + ' in progress') +
       statCard(t.mDone + '<small>of ' + t.mTotal + '</small>', 'months finished in 2027') +
@@ -1340,7 +1339,7 @@
     });
     var meta = TAB_META[tab];
     $('#pageTitle').textContent = meta[0];
-    $('#pageSub').textContent = meta[1];
+    $('#pageSub').textContent = meta[1]; $('#pageSub').hidden = !meta[1];
     if (changed) { closeMenu(null); }
     render();
     if (changed && !initial && window.scrollY > 0) { window.scrollTo(0, 0); }
