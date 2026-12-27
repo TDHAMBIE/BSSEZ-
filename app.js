@@ -46,7 +46,7 @@
   var TABS = ['overview', 'courses', 'study', 'aiml', 'assessments', 'results', 'certifications'];
   var TAB_META = {   // [title, optional line under it] shown at the top of each section
     overview: ['Overview', ''],
-    courses: ['Courses', 'Every course by Part and semester. Mark each one as not started, in progress or completed.'],
+    courses: ['Courses', ''],
     study: ['Study', ''],
     aiml: ['AI/ML', ''],
     assessments: ['Assessments', ''],
@@ -110,6 +110,7 @@
     editId: '',
     open: [],
     adet: [],
+    aopen: [],      // modules whose assessments are showing on the Assessments tab
     del: '',
     rform: { course: '', sym: '', rem: '' },
     rEdit: '',
@@ -153,6 +154,7 @@
     return { t: list.length, d: d, g: g };
   }
   function sModState(n) { return n.t && n.d === n.t ? 'done' : (n.d || n.g) ? 'doing' : 'todo'; }
+  function barP(state) { return ' data-p="' + state + '"'; }   // colours a progress bar: red, orange or green
   function sMod(code) { return sModState(sCount(code)); }
   function sTotals() {
     var o = { t: 0, d: 0, g: 0, mDone: 0, mDoing: 0, per: {} };
@@ -549,12 +551,13 @@
     });
     return h + '</div>';
   }
-  function statCard(big, text, extra) {
-    return '<article class="card"><div class="big">' + big + '</div><p>' + text + '</p>' + (extra || '') + '</article>';
+  /* tone (optional): todo, doing or done, which colours the number red, orange or green */
+  function statCard(big, text, extra, tone) {
+    return '<article class="card"><div class="big' + (tone ? ' t-' + tone : '') + '">' + big + '</div><p>' + text + '</p>' + (extra || '') + '</article>';
   }
   /* An Overview card that opens the list it summarises. attrs holds the filters to apply there. */
-  function linkCard(big, text, tab, attrs) {
-    return '<a class="card linkcard" href="#' + tab + '" data-act="copen" data-tab="' + tab + '"' + attrs + '><div class="big">' + big + '</div><p>' + text + '&nbsp;· <span class="go">view</span></p></a>';
+  function linkCard(big, text, tab, attrs, tone) {
+    return '<a class="card linkcard" href="#' + tab + '" data-act="copen" data-tab="' + tab + '"' + attrs + '><div class="big' + (tone ? ' t-' + tone : '') + '">' + big + '</div><p>' + text + '&nbsp;· <span class="go">view</span></p></a>';
   }
 
   function rowHtml(c, sem) {
@@ -569,7 +572,7 @@
   function detailHtml(c, sem, isOpen) {
     var t = D.tools[c.code], certs = CERTS_FOR[c.code] || [], x = cget(c.code);
     var h = '<div class="detail" id="d-' + esc(c.code) + '-' + sem + '"' + (isOpen ? '' : ' hidden') + '><div><h4>Tools</h4><p>' + (t ? esc(t.t) : 'Not listed') + ' ' +
-      (t && t.used ? '<span class="tag good">Used</span>' : '<span class="tag">Suggested</span>') + '</p><h4>Certifications</h4>';
+      (t && t.used ? '<span class="tag info">Used</span>' : '<span class="tag">Suggested</span>') + '</p><h4>Certifications</h4>';
     h += certs.length ? '<ul>' + certs.map(function (k) {
       return '<li><button type="button" class="link" data-act="goto" data-tab="certifications" data-cert="' + esc(k.id) + '">' + esc(k.short) + '</button> <span class="muted">' + label(ksFor(k), kst(k.id)) + '</span></li>';
     }).join('') + '</ul>' : '<p class="muted">None linked.</p>';
@@ -586,14 +589,14 @@
       (long ? '<button type="button" class="link adet-more" data-act="adet" data-id="' + esc(a.id) + '" data-fk="adet|' + esc(a.id) + '" aria-expanded="' + open + '" aria-controls="ad-' + esc(a.id) + '">' + (open ? 'Show less' : 'Show more') + '</button>' : '');
   }
   function aRow(a) {
-    var c = BY[a.course], n = a.due ? daysFrom(a.due) : null;
+    var n = a.due ? daysFrom(a.due) : null;
     var h = '<li class="arow" data-id="' + esc(a.id) + '"><div class="due ' + dueClass(a) + '"><b>' + (a.due ? esc(fmtShort(a.due)) : 'No date') + '</b><small>' + (a.status === 'marked' ? 'Marked' : a.status === 'submitted' ? 'Submitted' : esc(dueText(n))) + '</small></div>';
-    h += '<div class="amain"><strong>' + esc(a.title || typeLabel(a.type)) + '</strong><span class="muted">' + esc(a.course) + (c ? ' · ' + esc(c.name) : '') + '</span>' +
+    h += '<div class="amain"><strong>' + esc(a.title || typeLabel(a.type)) + '</strong>' +
       detHtml(a) +
       '<div class="ameta"><span class="pill type">' + esc(typeLabel(a.type)) + '</span>' +
       (a.weight !== '' && a.weight != null ? '<span class="num muted">' + esc(a.weight) + '% of course mark</span>' : '') +
       (a.open ? '<span class="num muted">' + (daysFrom(a.open) > 0 ? 'Opens ' : 'Opened ') + esc(fmtShort(a.open)) + '</span>' : '') + '</div></div>';
-    h += '<div class="actl"><select id="as-' + esc(a.id) + '" data-bind="astatus" data-id="' + esc(a.id) + '" data-fk="astatus|' + esc(a.id) + '" aria-label="Status of ' + esc(a.title || typeLabel(a.type)) + '">' +
+    h += '<div class="actl"><select id="as-' + esc(a.id) + '" data-s="' + aStat(a) + '" data-bind="astatus" data-id="' + esc(a.id) + '" data-fk="astatus|' + esc(a.id) + '" aria-label="Status of ' + esc(a.title || typeLabel(a.type)) + '">' +
       AS.map(function (s) { return '<option value="' + s[0] + '"' + (a.status === s[0] ? ' selected' : '') + '>' + s[1] + '</option>'; }).join('') + '</select>';
     h += '<label class="mk">Mark %<input type="number" id="am-' + esc(a.id) + '" min="0" max="100" step="1" inputmode="decimal" data-bind="amark" data-id="' + esc(a.id) + '" value="' + esc(a.mark == null ? '' : a.mark) + '"></label>';
     if (UI.del === a.id) {
@@ -611,7 +614,7 @@
   function certCard(c) {
     var s = kst(c.id), x = kget(c.id), course = c.course ? BY[c.course] : null, isCourse = c.kind === 'Course';
     return '<article class="card kcard" id="k-' + esc(c.id) + '"><header><div><h3>' + esc(c.name) + '</h3><p class="muted provider">' + esc(c.provider) + ' · ' + esc(c.level) + ' · ' + (isCourse ? 'Course' : 'Exam') + '</p></div>' +
-      '<span class="tag ' + (c.start === 'Yes' ? 'good' : 'warn') + '">' + (c.start === 'Yes' ? 'Start now' : esc(c.start)) + '</span></header>' +
+      '<span class="tag ' + (c.start === 'Yes' ? 'info' : '') + '">' + (c.start === 'Yes' ? 'Start now' : esc(c.start)) + '</span></header>' +
       '<dl class="facts"><div><dt>Linked course</dt><dd>' + (course ? esc(course.code) + ' · ' + esc(course.name) : 'Any course') + '</dd></div><div><dt>Cost</dt><dd>' + esc(c.cost) + '</dd></div><div><dt>Prerequisite</dt><dd>' + esc(c.prereq) + '</dd></div></dl>' +
       '<p class="knote">' + esc(c.note) + '</p>' +
       (c.url ? '<p class="klink"><a href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">Official page<span class="sr"> for ' + esc(c.short) + ' (opens in a new tab)</span></a></p>' : '') +
@@ -753,9 +756,9 @@
     var start = CERTS.filter(function (c) { return c.start === 'Yes'; });
     var cost = start.reduce(function (sum, c) { return sum + c.usd; }, 0);
     var h = '<div class="stats5"><a class="card card-main linkcard" href="#courses" data-act="copen" data-tab="courses"><div class="big">' + st.pct + '%</div><p>programme complete · ' + st.done + ' of ' + TOTAL + ' courses&nbsp;· <span class="go">view</span></p>' +
-      '<div class="bar light" role="progressbar" aria-label="Programme complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + st.pct + '"><i style="width:' + st.pct + '%"></i></div></a>';
-    h += linkCard(st.doing, plural(st.doing, 'course', 'courses') + ' in progress', 'courses', ' data-status="doing"');
-    h += linkCard(vals[0][1], 'not started', 'courses', ' data-status="todo"');
+      '<div class="bar light"' + barP(sModState({ t: TOTAL, d: st.done, g: st.doing })) + ' role="progressbar" aria-label="Programme complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + st.pct + '"><i style="width:' + st.pct + '%"></i></div></a>';
+    h += linkCard(st.doing, plural(st.doing, 'course', 'courses') + ' in progress', 'courses', ' data-status="doing"', 'doing');
+    h += linkCard(vals[0][1], 'not started', 'courses', ' data-status="todo"', 'todo');
     h += linkCard(start.length, 'of ' + CERTS.length + ' certifications and courses you can start now', 'certifications', ' data-start="Yes"');
     h += linkCard(usd(cost), 'approx. cost of start-now certifications', 'certifications', ' data-start="Yes"') + '</div>';
 
@@ -770,7 +773,7 @@
     [1, 2, 3, 4].forEach(function (p) {
       var x = st.per[p], pc = x.t ? Math.round(100 * x.d / x.t) : 0;
       h += '<a class="card pcard linkcard" href="#courses" data-act="copen" data-tab="courses" data-part="' + p + '"><div class="phead"><h3>Part ' + p + '</h3><span class="go">view</span></div><p class="muted">' + esc(D.partsShort[p]) + '</p>' +
-        '<div class="bar" role="progressbar" aria-label="Part ' + p + ' complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div>' +
+        '<div class="bar"' + barP(sModState({ t: x.t, d: x.d, g: COURSES.some(function (c) { return c.part === p && cst(c.code) === 'doing'; }) })) + ' role="progressbar" aria-label="Part ' + p + ' complete" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pc + '"><i style="width:' + pc + '%"></i></div>' +
         '<div class="pfoot"><span class="num">' + x.d + ' of ' + x.t + ' done</span><span class="num">' + pc + '%</span></div></a>';
     });
     $('#view-overview').innerHTML = h + '</div>' + studySection() + aimlSection() + resultsSection();
@@ -845,16 +848,16 @@
     var n = sCount(c.code), isOpen = UI.sopen.indexOf(c.code) > -1, pc = sbarW(n.d, n.t), ec = esc(c.code);
     return '<div class="srow" data-code="' + ec + '"><button type="button" class="sdisc" data-act="stoggle" data-id="' + ec + '" data-fk="stoggle|' + ec + '" aria-expanded="' + isOpen + '" aria-controls="sd-' + ec + '">' +
       '<span class="smain"><span class="code">' + ec + '</span><span class="cname">' + esc(c.name) + '</span><span class="pill ' + (CATCLASS[c.cat] || '') + '">' + esc(c.cat) + '</span>' + (c.sems.length > 1 ? '<span class="tag">Year-long</span>' : '') + '</span>' +
-      '<span class="sprog"><span class="bar" aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="num">' + (n.t ? n.d + ' of ' + n.t + ' completed' : 'No topics') + '</span></span><span class="chev" aria-hidden="true"></span></button>' +
+      '<span class="sprog"><span class="bar"' + barP(sModState(n)) + ' aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="num">' + (n.t ? n.d + ' of ' + n.t + ' completed' : 'No topics') + '</span></span><span class="chev" aria-hidden="true"></span></button>' +
       (isOpen ? sDetail(c) : '<div class="sdetail" id="sd-' + ec + '" hidden></div>') + '</div>';
   }
   function renderStudy() {
     var ae = document.activeElement, fk = ae && ae.getAttribute ? ae.getAttribute('data-fk') : null;
     var t = sTotals();
-    $('#studySummary').innerHTML = '<div class="stats">' + statCard(t.d + '<small>of ' + t.t + '</small>', 'topics completed') +
-      statCard(t.g, plural(t.g, 'topic', 'topics') + ' in progress') +
-      statCard(t.mDone + '<small>of ' + TOTAL + '</small>', 'modules finished') +
-      statCard(t.mDoing, plural(t.mDoing, 'module', 'modules') + ' in progress') + '</div>';
+    $('#studySummary').innerHTML = '<div class="stats">' + statCard(t.d + '<small>of ' + t.t + '</small>', 'topics completed', '', 'done') +
+      statCard(t.g, plural(t.g, 'topic', 'topics') + ' in progress', '', 'doing') +
+      statCard(t.mDone + '<small>of ' + TOTAL + '</small>', 'modules finished', '', 'done') +
+      statCard(t.mDoing, plural(t.mDoing, 'module', 'modules') + ' in progress', '', 'doing') + '</div>';
     $$('#studyTools [data-act="sfpart"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === UI.sf.part)); });
     $$('#studyTools [data-act="sfstatus"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === UI.sf.status)); });
     var h = '', shown = 0;
@@ -916,7 +919,7 @@
     } else {
       side = '<p class="rsent">No topics ticked off yet. Open a module in the Study tab and mark topics as you learn and practise them.</p>';
     }
-    side += '<div class="bar" role="progressbar" aria-label="Study topics completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(spct(t.d, t.t)) + '"><i style="width:' + sbarW(t.d, t.t) + '%"></i></div>';
+    side += '<div class="bar"' + barP(sModState(t)) + ' role="progressbar" aria-label="Study topics completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(spct(t.d, t.t)) + '"><i style="width:' + sbarW(t.d, t.t) + '%"></i></div>';
     return '<h2 class="section-title">Study progress</h2><a class="card linkcard ssum" href="#study" data-act="copen" data-tab="study"><div><div class="big">' + t.d + '<small>of ' + t.t + '</small></div><p>study topics completed&nbsp;· <span class="go">view</span></p></div><div>' + side + '</div></a>';
   }
 
@@ -965,8 +968,8 @@
     }
     var n = mCount(s.id), isOpen = UI.mopen.indexOf(s.id) > -1, pc = sbarW(n.d, n.t);
     return '<div class="srow" data-step="' + ec + '"><button type="button" class="sdisc" data-act="mltoggle" data-id="' + ec + '" data-fk="mltoggle|' + ec + '" aria-expanded="' + isOpen + '" aria-controls="ml-d-' + ec + '">' +
-      '<span class="smain"><span class="code">' + code + '</span><span class="cname">' + esc(s.name) + '</span>' + (s.ym && s.ym === nowYM() ? '<span class="tag good">This month</span>' : '') + '</span>' +
-      '<span class="sprog"><span class="bar" aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="num">' + (n.t ? n.d + ' of ' + n.t + ' completed' : 'No items') + '</span></span><span class="chev" aria-hidden="true"></span></button>' +
+      '<span class="smain"><span class="code">' + code + '</span><span class="cname">' + esc(s.name) + '</span>' + (s.ym && s.ym === nowYM() ? '<span class="tag info">This month</span>' : '') + '</span>' +
+      '<span class="sprog"><span class="bar"' + barP(sModState(n)) + ' aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="num">' + (n.t ? n.d + ' of ' + n.t + ' completed' : 'No items') + '</span></span><span class="chev" aria-hidden="true"></span></button>' +
       (isOpen ? mDetail(s) : '<div class="sdetail" id="ml-d-' + ec + '" hidden></div>') + '</div>';
   }
   /* The four ZOU modules the plan says support this track; each opens in the Study tab. */
@@ -991,9 +994,9 @@
   function renderAiml() {
     var ae = document.activeElement, fk = ae && ae.getAttribute ? ae.getAttribute('data-fk') : null;
     var t = mTotals(), pace = AIML.pace || { week: 5, year: 200 };
-    $('#mlSummary').innerHTML = '<div class="stats">' + statCard(t.d + '<small>of ' + t.t + '</small>', 'items completed') +
-      statCard(t.g, plural(t.g, 'item', 'items') + ' in progress') +
-      statCard(t.mDone + '<small>of ' + t.mTotal + '</small>', 'months finished in 2027') +
+    $('#mlSummary').innerHTML = '<div class="stats">' + statCard(t.d + '<small>of ' + t.t + '</small>', 'items completed', '', 'done') +
+      statCard(t.g, plural(t.g, 'item', 'items') + ' in progress', '', 'doing') +
+      statCard(t.mDone + '<small>of ' + t.mTotal + '</small>', 'months finished in 2027', '', 'done') +
       statCard(pace.week + '<small>hours a week</small>', 'about ' + pace.year + ' hours across 2027') + '</div>';
     $$('#mlTools [data-act="mlfstatus"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === UI.mf.status)); });
     var h = '', shown = 0;
@@ -1058,7 +1061,7 @@
     } else {
       side = '<p class="rsent">Nothing ticked off yet. Open the AI/ML tab to see the 2027 plan, paced at ' + pace.week + ' hours a week.</p>';
     }
-    side += '<div class="bar" role="progressbar" aria-label="AI/ML items completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(spct(t.d, t.t)) + '"><i style="width:' + sbarW(t.d, t.t) + '%"></i></div>';
+    side += '<div class="bar"' + barP(sModState(t)) + ' role="progressbar" aria-label="AI/ML items completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(spct(t.d, t.t)) + '"><i style="width:' + sbarW(t.d, t.t) + '%"></i></div>';
     return '<h2 class="section-title">AI/ML progress</h2><a class="card linkcard asum" href="#aiml" data-act="copen" data-tab="aiml"><div><div class="big">' + t.d + '<small>of ' + t.t + '</small></div><p>AI/ML items completed&nbsp;· <span class="go">view</span></p></div><div>' + side + '</div></a>';
   }
 
@@ -1070,7 +1073,7 @@
     var avg = marks.length ? Math.round(marks.reduce(function (x, y) { return x + y; }, 0) / marks.length) : null;
     $('#aSummary').innerHTML = '<div class="stats">' + statCard(openL.length, plural(openL.length, 'assessment', 'assessments') + ' open') +
       statCard(week, 'due in the next 7 days', overdue ? '<p class="sub-line" style="color:var(--bad)">' + overdue + ' overdue</p>' : '') +
-      statCard(all.length - openL.length, 'marked') +
+      statCard(all.length - openL.length, 'marked', '', 'done') +
       statCard(avg == null ? '-' : avg + '%', 'average of marked items') + '</div>';
     renderReminders();
   }
@@ -1097,6 +1100,49 @@
     box.innerHTML = h;
     box.hidden = false;
   }
+  /* The list is grouped by module, in programme order. Each module is a drop-down that shows its own assessments. */
+  function aGroupInfo(code) {
+    var list = aList().filter(function (a) { return a.course === code; }).sort(aSort), cur = afShow();
+    var done = list.filter(function (a) { return !aPending(a); }).length;
+    var next = list.filter(function (a) { return aPending(a) && a.due; })[0], n = next ? daysFrom(next.due) : null;
+    var match = list.filter(function (a) { return aStat(a) === cur; }).length;
+    return {
+      pc: sbarW(done, list.length),
+      state: sModState({ t: list.length, d: done, g: list.filter(function (a) { return aStat(a) === 'doing'; }).length }),
+      text: cur === 'all' ? done + ' of ' + list.length + ' handed in' : match + ' of ' + list.length + ' ' + label(AS, cur).toLowerCase(),
+      due: next ? (n < 0 ? dueText(n) : 'Next due ' + fmtShort(next.due)) : '',
+      cls: next && aRemind(next) ? (n < 0 ? ' bad' : ' warn') : ''
+    };
+  }
+  function aGroup(code, rows) {
+    var c = BY[code], g = aGroupInfo(code), ec = esc(code), isOpen = UI.aopen.indexOf(code) > -1;
+    return '<li class="srow agroup" data-code="' + ec + '"><button type="button" class="sdisc" data-act="agtoggle" data-id="' + ec + '" data-fk="agtoggle|' + ec + '" aria-expanded="' + isOpen + '" aria-controls="ag-' + ec + '">' +
+      '<span class="smain"><span class="code">' + ec + '</span><span class="cname">' + esc(c ? c.name : code ? '' : 'No module chosen') + '</span><span class="agdue num' + g.cls + '">' + esc(g.due) + '</span></span>' +
+      '<span class="sprog"><span class="bar"' + barP(g.state) + ' aria-hidden="true"><i style="width:' + g.pc + '%"></i></span><span class="num agnum">' + esc(g.text) + '</span></span><span class="chev" aria-hidden="true"></span></button>' +
+      '<ul class="agbody" id="ag-' + ec + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? rows.map(aRow).join('') : '') + '</ul></li>';
+  }
+  function aGroups(rows) {
+    var by = {}, codes = [];
+    rows.forEach(function (a) {
+      var k = '$' + (a.course || '');
+      if (!by[k]) { by[k] = []; codes.push(a.course || ''); }
+      by[k].push(a);
+    });
+    var pos = function (code) { for (var i = 0; i < COURSES.length; i++) { if (COURSES[i].code === code) { return i; } } return COURSES.length; };
+    codes.sort(function (x, y) { return pos(x) - pos(y) || (x < y ? -1 : 1); });
+    return codes.map(function (code) { return aGroup(code, by['$' + code]); }).join('');
+  }
+  /* Typing a mark must not rebuild the list, so only the text on that module's row is refreshed. */
+  function aGroupRefresh(el, code) {
+    var row = el.closest('.agroup'), g = aGroupInfo(code);
+    if (!row) { return; }
+    $('.agnum', row).textContent = g.text;
+    $('.agdue', row).textContent = g.due;
+    $('.agdue', row).className = 'agdue num' + g.cls;
+    $('.sprog .bar i', row).style.width = g.pc + '%';
+    $('.sprog .bar', row).setAttribute('data-p', g.state);
+  }
+  function aShowGroup(code) { if (UI.aopen.indexOf(code) < 0) { UI.aopen.push(code); } }
   function renderAssess() {
     renderASummary();
     var all = aList().sort(aSort), cur = afShow();
@@ -1106,7 +1152,7 @@
         return '<button type="button" data-act="afshow" data-v="' + x[0] + '" data-fk="afshow|' + x[0] + '" aria-pressed="' + (cur === x[0]) + '">' + x[1] + '</button>';
       }).join('') + '</div></div>';
     var curLabel = AF.filter(function (x) { return x[0] === cur; })[0][1];
-    var body = shown.length ? shown.map(aRow).join('') : !all.length ? ghostRow() : '<li class="arow"><p class="muted" style="margin:0">No assessments with the status ' + esc(curLabel) + '. Try another filter.</p></li>';
+    var body = shown.length ? aGroups(shown) : !all.length ? ghostRow() : '<li class="arow"><p class="muted" style="margin:0">No assessments with the status ' + esc(curLabel) + '. Try another filter.</p></li>';
     $('#assessList').innerHTML = '<section class="card alist">' + head + '<ul>' + body + '</ul></section>';
   }
 
@@ -1119,8 +1165,8 @@
   function renderCerts() {
     var n = { todo: 0, study: 0, booked: 0, earned: 0 };
     CERTS.forEach(function (c) { n[kst(c.id)]++; });
-    $('#certSummary').innerHTML = '<div class="stats">' + statCard(n.earned + '<small>of ' + CERTS.length + '</small>', 'earned or completed') +
-      statCard(n.study, 'being studied') + statCard(n.booked, plural(n.booked, 'exam', 'exams') + ' booked') + statCard(n.todo, 'not started') + '</div>';
+    $('#certSummary').innerHTML = '<div class="stats">' + statCard(n.earned + '<small>of ' + CERTS.length + '</small>', 'earned or completed', '', 'done') +
+      statCard(n.study, 'being studied', '', 'doing') + statCard(n.booked, plural(n.booked, 'exam', 'exams') + ' booked', '', 'doing') + statCard(n.todo, 'not started', '', 'todo') + '</div>';
     $$('#certTools [data-act="cfstart"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === UI.cf.start)); });
     $$('#certTools [data-act="cfstatus"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === UI.cf.status)); });
     $$('#certTools [data-act="cfgrp"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === UI.cf.grp)); });
@@ -1448,6 +1494,7 @@
     } else {
       aSet(newId(), Object.assign({ mark: '', status: 'todo', ts: Date.now() }, fields), 0);
     }
+    aShowGroup(f.course);   // so the entry just saved is in view
     UI.editId = ''; clearForm();
     if (wasEdit) { setForm('a', false); toToggle('a'); }   // an edit is finished, so the form folds away; adding stays open for the next one
     fillForm();
@@ -1506,6 +1553,11 @@
       if (t.getAttribute('data-status')) { UI.f = { part: 'all', status: t.getAttribute('data-status'), cat: 'all', q: '' }; $('#q').value = ''; }
       var cert = t.getAttribute('data-cert');
       if (cert) { UI.cf = cfAll(); }
+      if (t.getAttribute('data-tab') === 'assessments') {   // from the reminder strip: open the modules it is about
+        UI.af.show = 'all';
+        aList().filter(aRemind).forEach(function (a) { aShowGroup(a.course || ''); });
+        renderAssess();
+      }
       go(t.getAttribute('data-tab'));
       if (cert) {
         var k = document.getElementById('k-' + cert);
@@ -1638,6 +1690,13 @@
       if (rbox) { rbox.tabIndex = -1; rbox.focus({ preventScroll: true }); }
     }
     else if (act === 'ftoggle') { var fw = t.getAttribute('data-f'); if (fw === 'a' || fw === 'r') { setForm(fw, !UI.fopen[fw]); } }
+    else if (act === 'agtoggle') {
+      var gi = UI.aopen.indexOf(id);
+      if (gi > -1) { UI.aopen.splice(gi, 1); } else { UI.aopen.push(id); }
+      renderAssess();
+      var gb = $('#assessList [data-fk="agtoggle|' + id.replace(/"/g, '\\"') + '"]');
+      if (gb) { gb.focus({ preventScroll: true }); }
+    }
     else if (act === 'afshow') { UI.af.show = v; render(); }
     else if (act === 'aedit') {
       var a = A[id];
@@ -1784,7 +1843,8 @@
       if (el.value !== '' && A[id] && A[id].status !== 'marked') {
         aField(id, { status: 'marked' }, 0);
         var sel = el.closest('.arow') ? $('select', el.closest('.arow')) : null;
-        if (sel) { sel.value = 'marked'; }
+        if (sel) { sel.value = 'marked'; sel.setAttribute('data-s', 'marked'); }
+        aGroupRefresh(el, A[id].course || '');
       }
       renderASummary();
     }
@@ -1853,7 +1913,7 @@
   /* ---------- start ---------- */
   var hot = window.claude && window.claude.hot;
   if (hot && typeof hot.snapshot === 'function') {
-    hot.snapshot(function () { return { f: UI.f, cf: UI.cf, af: UI.af, sf: UI.sf, mf: UI.mf, form: UI.form, rform: UI.rform, fopen: UI.fopen, open: UI.open, adet: UI.adet, sopen: UI.sopen, sadd: UI.sadd, mopen: UI.mopen, madd: UI.madd }; });
+    hot.snapshot(function () { return { f: UI.f, cf: UI.cf, af: UI.af, sf: UI.sf, mf: UI.mf, form: UI.form, rform: UI.rform, fopen: UI.fopen, open: UI.open, adet: UI.adet, aopen: UI.aopen, sopen: UI.sopen, sadd: UI.sadd, mopen: UI.mopen, madd: UI.madd }; });
   }
   function start(d) {
     if (isObj(d)) {
@@ -1874,6 +1934,7 @@
           if (MLSTEPS[c] && isObj(x)) { UI.madd[c] = { t: typeof x.t === 'string' ? x.t.slice(0, TOPIC_MAX) : '', k: x.k === 'b' ? 'b' : 's' }; }
         });
       }
+      if (Array.isArray(d.aopen)) { UI.aopen = d.aopen.filter(function (x) { return typeof x === 'string'; }).slice(0, 100); }
       if (Array.isArray(d.adet)) { UI.adet = d.adet.filter(function (x) { return typeof x === 'string'; }).slice(0, 200); }
     }
     if (['all', '1', '2', '3', '4'].indexOf(UI.sf.part) < 0) { UI.sf.part = 'all'; }
