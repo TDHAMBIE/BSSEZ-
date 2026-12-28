@@ -560,10 +560,21 @@
     return '<a class="card linkcard" href="#' + tab + '" data-act="copen" data-tab="' + tab + '"' + attrs + '><div class="big' + (tone ? ' t-' + tone : '') + '">' + big + '</div><p>' + text + '&nbsp;· <span class="go">view</span></p></a>';
   }
 
+  /* A module with a MyVista address in data.js gets a heading that opens that page. */
+  function modHead(code, name) {
+    var u = (D.vista || {})[code], t = '<span class="code">' + esc(code) + '</span><span class="cname">' + esc(name) + '</span>';
+    return u ? '<a class="mlink" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer" data-fk="vista|' + esc(code) + '">' + t + '<span class="sr"> (opens MyVista in a new tab)</span></a>' : t;
+  }
+  /* A link cannot sit inside a button, so a linked row keeps the link beside a button that covers the rest of the row. */
+  function discHtml(code, name, attrs, main, prog) {
+    var chev = '<span class="chev" aria-hidden="true"></span>', body = '<span class="smain">' + modHead(code, name) + main + '</span>' + prog;
+    return (D.vista || {})[code] ? '<div class="sdisc slk">' + body + '<button type="button" class="sdx"' + attrs + ' aria-label="Show or hide ' + esc(code + ' ' + name) + '">' + chev + '</button></div>' :
+      '<button type="button" class="sdisc"' + attrs + '>' + body + chev + '</button>';
+  }
   function rowHtml(c, sem) {
     var s = cst(c.code), isOpen = UI.open.indexOf(c.code) > -1;
-    var h = '<div class="crow" data-code="' + esc(c.code) + '"><div class="cmain"><span class="code">' + esc(c.code) + '</span><span class="cname">' + esc(c.name) +
-      '</span><span class="pill ' + (CATCLASS[c.cat] || '') + '">' + esc(c.cat) + '</span>' + (c.sems.length > 1 ? '<span class="tag">Year-long</span>' : '') + '</div>';
+    var h = '<div class="crow" data-code="' + esc(c.code) + '"><div class="cmain">' + modHead(c.code, c.name) +
+      '<span class="pill ' + (CATCLASS[c.cat] || '') + '">' + esc(c.cat) + '</span>' + (c.sems.length > 1 ? '<span class="tag">Year-long</span>' : '') + '</div>';
     h += '<div class="cctl">' + segHtml(CS, s, 'cstatus', c.code, 'Status for ' + c.code, 's' + sem);
     h += '<button type="button" class="btn small ghost" data-act="toggle" data-id="' + esc(c.code) + '" data-fk="toggle|' + esc(c.code) + '|' + sem +
       '" aria-expanded="' + isOpen + '" aria-controls="d-' + esc(c.code) + '-' + sem + '">Details</button></div>';
@@ -846,9 +857,9 @@
   }
   function sRow(c) {
     var n = sCount(c.code), isOpen = UI.sopen.indexOf(c.code) > -1, pc = sbarW(n.d, n.t), ec = esc(c.code);
-    return '<div class="srow" data-code="' + ec + '"><button type="button" class="sdisc" data-act="stoggle" data-id="' + ec + '" data-fk="stoggle|' + ec + '" aria-expanded="' + isOpen + '" aria-controls="sd-' + ec + '">' +
-      '<span class="smain"><span class="code">' + ec + '</span><span class="cname">' + esc(c.name) + '</span><span class="pill ' + (CATCLASS[c.cat] || '') + '">' + esc(c.cat) + '</span>' + (c.sems.length > 1 ? '<span class="tag">Year-long</span>' : '') + '</span>' +
-      '<span class="sprog"><span class="bar"' + barP(sModState(n)) + ' aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="num">' + (n.t ? n.d + ' of ' + n.t + ' completed' : 'No topics') + '</span></span><span class="chev" aria-hidden="true"></span></button>' +
+    return '<div class="srow" data-code="' + ec + '">' + discHtml(c.code, c.name, ' data-act="stoggle" data-id="' + ec + '" data-fk="stoggle|' + ec + '" aria-expanded="' + isOpen + '" aria-controls="sd-' + ec + '"',
+      '<span class="pill ' + (CATCLASS[c.cat] || '') + '">' + esc(c.cat) + '</span>' + (c.sems.length > 1 ? '<span class="tag">Year-long</span>' : ''),
+      '<span class="sprog"><span class="bar"' + barP(sModState(n)) + ' aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="num">' + (n.t ? n.d + ' of ' + n.t + ' completed' : 'No topics') + '</span></span>') +
       (isOpen ? sDetail(c) : '<div class="sdetail" id="sd-' + ec + '" hidden></div>') + '</div>';
   }
   function renderStudy() {
@@ -1116,9 +1127,9 @@
   }
   function aGroup(code, rows) {
     var c = BY[code], g = aGroupInfo(code), ec = esc(code), isOpen = UI.aopen.indexOf(code) > -1;
-    return '<li class="srow agroup" data-code="' + ec + '"><button type="button" class="sdisc" data-act="agtoggle" data-id="' + ec + '" data-fk="agtoggle|' + ec + '" aria-expanded="' + isOpen + '" aria-controls="ag-' + ec + '">' +
-      '<span class="smain"><span class="code">' + ec + '</span><span class="cname">' + esc(c ? c.name : code ? '' : 'No module chosen') + '</span><span class="agdue num' + g.cls + '">' + esc(g.due) + '</span></span>' +
-      '<span class="sprog"><span class="bar"' + barP(g.state) + ' aria-hidden="true"><i style="width:' + g.pc + '%"></i></span><span class="num agnum">' + esc(g.text) + '</span></span><span class="chev" aria-hidden="true"></span></button>' +
+    return '<li class="srow agroup" data-code="' + ec + '">' + discHtml(code, c ? c.name : code ? '' : 'No module chosen', ' data-act="agtoggle" data-id="' + ec + '" data-fk="agtoggle|' + ec + '" aria-expanded="' + isOpen + '" aria-controls="ag-' + ec + '"',
+      '<span class="agdue num' + g.cls + '">' + esc(g.due) + '</span>',
+      '<span class="sprog"><span class="bar"' + barP(g.state) + ' aria-hidden="true"><i style="width:' + g.pc + '%"></i></span><span class="num agnum">' + esc(g.text) + '</span></span>') +
       '<ul class="agbody" id="ag-' + ec + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? rows.map(aRow).join('') : '') + '</ul></li>';
   }
   function aGroups(rows) {

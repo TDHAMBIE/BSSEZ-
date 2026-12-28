@@ -280,6 +280,12 @@ window.BSSEZ = {
    "cat": "Core SE"
   }
  ],
+ "vista": {
+  "BSIT121": "https://myvista.zou.ac.zw/course/view.php?id=144563",
+  "BSIT132": "https://myvista.zou.ac.zw/course/view.php?id=144541",
+  "BSSE141": "https://myvista.zou.ac.zw/course/view.php?id=144638",
+  "BSTD102": "https://myvista.zou.ac.zw/course/view.php?id=144656"
+ },
  "tools": {
   "DLSH101": {
    "t": "Microsoft Word; ZOU e-Learning (Moodle)",
@@ -2115,12 +2121,12 @@ window.BSSEZ = {
    ]
   },
   "BSSE141": {
-   "o": "From the ZOU course module and the ZOU study guide: process models, agile, prototyping, requirements, UML, design, user interfaces, reuse, testing, maintenance, project management, quality and ethics.",
+   "o": "From the ZOU course module, the ZOU study guide Chapters 1 to 5 on the course site, the network analysis notes and the lecture slides: process models, dealing with change, agile and other methodologies, prototyping, requirements, UML, object-oriented design, user interfaces, reuse and open source, testing, maintenance, project management, network diagrams, quality and ethics.",
    "i": [
     {
      "id": "BSSE141-s01",
      "k": "s",
-     "t": "1. What software engineering is: goals, the software crisis and good software"
+     "t": "1. What software engineering is: goals, myths, layers, the software crisis and good software"
     },
     {
      "id": "BSSE141-s11",
@@ -2130,97 +2136,132 @@ window.BSSEZ = {
     {
      "id": "BSSE141-s02",
      "k": "s",
-     "t": "3. Software process models: waterfall, V-model, evolutionary, reuse-oriented, incremental and spiral"
+     "t": "3. Process models: waterfall, V-model, evolutionary, formal, reuse-based, incremental and spiral"
+    },
+    {
+     "id": "BSSE141-s22",
+     "k": "s",
+     "t": "4. Process activities: four phases of specification, design, validation, evolution and dealing with change"
     },
     {
      "id": "BSSE141-s03",
      "k": "s",
-     "t": "4. Agile methods: Scrum, extreme programming and user stories"
+     "t": "5. Agile methods: Scrum, extreme programming and user stories"
+    },
+    {
+     "id": "BSSE141-s23",
+     "k": "s",
+     "t": "6. Development methodologies: Kanban, Lean, Crystal, FDD, DSDM, RAD, RUP, ASD and DevOps, and how to choose"
     },
     {
      "id": "BSSE141-s12",
      "k": "s",
-     "t": "5. Software prototyping: evolutionary and throw-away"
+     "t": "7. Software prototyping: evolutionary and throw-away"
     },
     {
      "id": "BSSE141-s04",
      "k": "s",
-     "t": "6. Requirements: gathering, specifying and checking"
+     "t": "8. Requirements: functional, non-functional and domain; user and system; the requirements document"
     },
     {
      "id": "BSSE141-s13",
      "k": "s",
-     "t": "7. Managing requirements: feasibility, priorities, change control and traceability"
+     "t": "9. Managing requirements: feasibility, priorities, volatile requirements, change control and traceability"
     },
     {
      "id": "BSSE141-s05",
      "k": "s",
-     "t": "8. System modelling with UML: use case, class and sequence diagrams"
+     "t": "10. Graphical models and UML: context, use case, class, sequence, state and deployment diagrams"
+    },
+    {
+     "id": "BSSE141-s26",
+     "k": "s",
+     "t": "11. Context diagrams and data flow diagrams: symbols, levels and common errors"
     },
     {
      "id": "BSSE141-s06",
      "k": "s",
-     "t": "9. Software design: architecture, modularity, coupling and cohesion"
+     "t": "12. Software design: architectural styles, modularity, coupling and cohesion"
+    },
+    {
+     "id": "BSSE141-s24",
+     "k": "s",
+     "t": "13. Object-oriented design: its five activities, finding the objects, and design strategies"
     },
     {
      "id": "BSSE141-s14",
      "k": "s",
-     "t": "10. User interface design: principles, styles of interaction, colour and error messages"
+     "t": "14. User interface design: principles, styles of interaction, colour and error messages"
     },
     {
      "id": "BSSE141-s15",
      "k": "s",
-     "t": "11. Design with reuse: components, frameworks, COTS products and design patterns"
+     "t": "15. Design with reuse: components, frameworks, COTS products and design patterns"
+    },
+    {
+     "id": "BSSE141-s25",
+     "k": "s",
+     "t": "16. Open-source software in a design: adapters, what to check, and licences"
     },
     {
      "id": "BSSE141-s07",
      "k": "s",
-     "t": "12. Implementation, coding standards and version control"
+     "t": "17. Implementation, coding standards and version control"
     },
     {
      "id": "BSSE141-s16",
      "k": "s",
-     "t": "13. Verification and validation: inspections, static analysis and Cleanroom"
+     "t": "18. Verification and validation: inspections, static analysis and Cleanroom"
     },
     {
      "id": "BSSE141-s08",
      "k": "s",
-     "t": "14. Software testing: black-box, white-box and path testing"
+     "t": "19. Software testing: black-box, white-box and path testing"
     },
     {
      "id": "BSSE141-s17",
      "k": "s",
-     "t": "15. Integration, interface and stress testing"
+     "t": "20. Integration, smoke, interface, object-oriented and stress testing"
     },
     {
      "id": "BSSE141-s09",
      "k": "s",
-     "t": "16. Software change and maintenance: Lehman's laws, costs and configuration management"
+     "t": "21. Software change and maintenance: Lehman's laws, costs and configuration management"
     },
     {
      "id": "BSSE141-s10",
      "k": "s",
-     "t": "17. Project planning and estimating: Gantt charts, critical path, COCOMO and PERT"
+     "t": "22. Project planning and estimating: Gantt charts, critical path, COCOMO and PERT"
+    },
+    {
+     "id": "BSSE141-s27",
+     "k": "s",
+     "t": "23. Network diagrams: events, dummy activities, earliest and latest times, float and the critical path"
     },
     {
      "id": "BSSE141-s18",
      "k": "s",
-     "t": "18. Tracking progress, work breakdown structure, team organisation and risk"
+     "t": "24. Tracking progress, work breakdown structure, team organisation, risk exposure and the RMMM plan"
     },
     {
      "id": "BSSE141-s19",
      "k": "s",
-     "t": "19. Process improvement and the Capability Maturity Model (CMM)"
+     "t": "25. Process improvement and the Capability Maturity Model (CMM)"
     },
     {
      "id": "BSSE141-s20",
      "k": "s",
-     "t": "20. Quality standards: Six Sigma, ISO 9000 and SPICE"
+     "t": "26. Quality standards: Six Sigma, ISO 9000 and SPICE"
+    },
+    {
+     "id": "BSSE141-s28",
+     "k": "s",
+     "t": "27. Cost of quality, formal technical reviews and software metrics"
     },
     {
      "id": "BSSE141-s21",
      "k": "s",
-     "t": "21. Professional ethics: the ACM/IEEE code and ethical dilemmas"
+     "t": "28. Professional ethics: the ACM/IEEE code and ethical dilemmas"
     },
     {
      "id": "BSSE141-p04",
@@ -2266,6 +2307,36 @@ window.BSSEZ = {
      "id": "BSSE141-p09",
      "k": "p",
      "t": "Do the team project: vision, user stories, wireframes and test plan (ZOU Lab 10.1)"
+    },
+    {
+     "id": "BSSE141-p10",
+     "k": "p",
+     "t": "Compare six methodologies in a table and choose one for each of three projects"
+    },
+    {
+     "id": "BSSE141-p11",
+     "k": "p",
+     "t": "Turn one user requirement into five numbered system requirements, then write one of them in PDL"
+    },
+    {
+     "id": "BSSE141-p12",
+     "k": "p",
+     "t": "Find the classes in a short description and draw the class diagram"
+    },
+    {
+     "id": "BSSE141-p13",
+     "k": "p",
+     "t": "Pick an open-source library and check its licence, activity and security"
+    },
+    {
+     "id": "BSSE141-p14",
+     "k": "p",
+     "t": "Draw the two practice networks in the network analysis notes and find their critical paths"
+    },
+    {
+     "id": "BSSE141-p15",
+     "k": "p",
+     "t": "Draw a context diagram and a level 0 data flow diagram for a small shop"
     }
    ]
   },
