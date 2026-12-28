@@ -1950,7 +1950,7 @@ window.BSSEZ = {
     {
      "id": "BSIT132-s13",
      "k": "s",
-     "t": "3. Pointers, structures and dynamic memory with new and delete"
+     "t": "3. Pointers, structures, typedef and dynamic memory with new and delete"
     },
     {
      "id": "BSIT132-s14",
@@ -1980,17 +1980,17 @@ window.BSSEZ = {
     {
      "id": "BSIT132-s03",
      "k": "s",
-     "t": "9. Stacks and queues"
+     "t": "9. Stacks and queues: push, pop, enqueue, dequeue, peek, and full and empty checks"
     },
     {
      "id": "BSIT132-s07",
      "k": "s",
-     "t": "10. Trees: binary trees, binary search trees and the three traversals"
+     "t": "10. Trees: tree terms, binary search trees (insert and search) and the three traversals"
     },
     {
      "id": "BSIT132-s18",
      "k": "s",
-     "t": "11. AVL trees and rotations"
+     "t": "11. AVL trees: balance factor and the left, right, left-right and right-left rotations"
     },
     {
      "id": "BSIT132-s19",
@@ -2000,22 +2000,22 @@ window.BSSEZ = {
     {
      "id": "BSIT132-s08",
      "k": "s",
-     "t": "13. Heaps and priority queues"
+     "t": "13. Heaps: max-heap and min-heap, inserting, deleting the root, and priority queues"
     },
     {
      "id": "BSIT132-s10",
      "k": "s",
-     "t": "14. Graphs: representation, breadth-first and depth-first search"
+     "t": "14. Graphs: paths, cycles, connected graphs, adjacency matrix and list, BFS and DFS"
     },
     {
      "id": "BSIT132-s20",
      "k": "s",
-     "t": "15. Spanning trees: Prim and Kruskal"
+     "t": "15. Spanning trees: properties, minimum spanning tree, Prim and Kruskal"
     },
     {
      "id": "BSIT132-s09",
      "k": "s",
-     "t": "16. Hash tables: hash functions and collisions"
+     "t": "16. Hash tables: hash functions, collisions, linear probing and deleting"
     },
     {
      "id": "BSIT132-s21",
@@ -2096,6 +2096,21 @@ window.BSSEZ = {
      "id": "BSIT132-p09",
      "k": "p",
      "t": "Do the module project that sorts student grades"
+    },
+    {
+     "id": "BSIT132-p10",
+     "k": "p",
+     "t": "Build a max-heap and a min-heap on paper from 35 33 42 10 14 19 27 44 26 31"
+    },
+    {
+     "id": "BSIT132-p11",
+     "k": "p",
+     "t": "Trace depth-first and breadth-first search on one graph, showing the stack and the queue"
+    },
+    {
+     "id": "BSIT132-p12",
+     "k": "p",
+     "t": "For one directed and one undirected graph, give a path, a cycle, the matrix and the lists"
     }
    ]
   },
