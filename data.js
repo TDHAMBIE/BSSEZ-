@@ -1894,6 +1894,11 @@ window.BSSEZ = {
      "t": "23. Extra: correlation and regression"
     },
     {
+     "id": "BSTD102-s24",
+     "k": "s",
+     "t": "24. Extra: statistics in Python (mean, median, mode, variance and standard deviation)"
+    },
+    {
      "id": "BSTD102-p01",
      "k": "p",
      "t": "Summarise a small data set in Excel with its mean, median, standard deviation and a histogram"
@@ -1937,6 +1942,11 @@ window.BSSEZ = {
      "id": "BSTD102-p09",
      "k": "p",
      "t": "Do one practice paper from the study guide with a timer and mark it"
+    },
+    {
+     "id": "BSTD102-p10",
+     "k": "p",
+     "t": "Use Python to check the mean, median, variance and standard deviation of the 10 marks in the guide"
     }
    ]
   },
